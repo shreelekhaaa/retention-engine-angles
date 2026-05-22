@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Retention Engine — Three Angles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Fraunces', serif;
+      background: #f5f1ea;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+
+    .header {
+      background: #1a1a1a;
+      color: #f5f1ea;
+      padding: 48px;
+      text-align: center;
+      border-bottom: 1px solid #d9cfc3;
+    }
+
+    .header-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      opacity: 0.7;
+    }
+
+    .header h1 {
+      font-size: 48px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .header-desc {
+      font-size: 18px;
+      font-weight: 300;
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      padding: 48px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .angle {
+      background: white;
+      border: 1px solid #e8dfd5;
+      padding: 40px;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .angle:hover {
+      border-color: #c84c2c;
+      box-shadow: 0 8px 24px rgba(26, 26, 26, 0.08);
+    }
+
+    .angle-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #8b7b6b;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .angle-question {
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.3;
+      margin-bottom: 24px;
+      color: #1a1a1a;
+    }
+
+    .angle-divider {
+      width: 40px;
+      height: 2px;
+      background: #c84c2c;
+      margin-bottom: 24px;
+    }
+
+    .angle:nth-child(2) .angle-divider {
+      background: #2c6e5a;
+    }
+
+    .angle:nth-child(3) .angle-divider {
+      background: #b8860b;
+    }
+
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8b7b6b;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .insight {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #2a2a2a;
+      font-weight: 400;
+    }
+
+    .exploration-points {
+      list-style: none;
+    }
+
+    .exploration-points li {
+      padding-left: 24px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #3a3a3a;
+      position: relative;
+    }
+
+    .exploration-points li:before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      font-weight: 500;
+      color: #c84c2c;
+    }
+
+    .angle:nth-child(2) .exploration-points li:before {
+      color: #2c6e5a;
+    }
+
+    .angle:nth-child(3) .exploration-points li:before {
+      color: #b8860b;
+    }
+
+    .calculator-box {
+      background: #f9f7f3;
+      border-left: 3px solid #c84c2c;
+      padding: 24px;
+      margin-top: 24px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #2a2a2a;
+    }
+
+    .angle:nth-child(2) .calculator-box {
+      border-left-color: #2c6e5a;
+    }
+
+    .angle:nth-child(3) .calculator-box {
+      border-left-color: #b8860b;
+    }
+
+    .calculator-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #8b7b6b;
+      margin-bottom: 10px;
+      font-weight: 600;
+      display: block;
+    }
+
+    @media (max-width: 1400px) {
+      .container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 32px;
+      }
+
+      .angle {
+        padding: 32px;
+      }
+
+      .angle-question {
+        font-size: 22px;
+      }
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px 48px;
+      border-top: 1px solid #d9cfc3;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #8b7b6b;
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-subtitle">The Retention Engine</div>
+    <h1>Three Strategic Angles</h1>
+    <p class="header-desc">Exploring different framings for the second calculator content piece</p>
+  </div>
+
+  <div class="container">
+    <!-- Angle 1 -->
+    <div class="angle">
+      <div class="angle-number">Angle 01</div>
+      <h2 class="angle-question">Is your cheap CAC actually cheap?</h2>
+      <div class="angle-divider"></div>
+
+      <div class="section">
+        <span class="section-label">Core Insight</span>
+        <p class="insight">A ₹500 CAC with 15% retention isn't the same as a ₹1,200 CAC with 60% retention. The real cost of a customer isn't what you pay upfront. It's what you don't get back because they leave.</p>
+      </div>
+
+      <div class="section">
+        <span class="section-label">What We Can Explore</span>
+        <ul class="exploration-points">
+          <li><strong>The acquisition treadmill vs. the retention moat:</strong> If your CAC is low but customers churn fast, you're stuck constantly hunting for new customers just to stay even. If you spend more upfront but customers stick around, you don't have to replace anyone. That's where your margins actually grow.</li>
+          <li><strong>The trade-off as an explicit choice:</strong> You have to pick: spend less per customer and accept higher churn, or spend more and keep customers longer. The answer depends on your margins. If your margins are tight, you might not be able to afford expensive CAC.</li>
+          <li><strong>The hidden cost of churn:</strong> The real cost of a customer isn't just what you paid to get them. A customer you got for ₹500 but lost at month 6 actually costs you more than someone you paid ₹1,200 for but kept for 2 years.</li>
+        </ul>
+      </div>
+
+      <div class="calculator-box">
+        <span class="calculator-label">How to Use This Calculator</span>
+        <p>Plug in your current numbers. Then try a scenario where you spend 30% more on getting customers, but keep them 15 points longer. Look at which scenario gets you to breakeven first. If paying more gets you profitable sooner, you're not spending enough on customer quality. If both scenarios hit breakeven around the same time, you have room to cut your CAC without breaking things.</p>
+      </div>
+    </div>
+
+    <!-- Angle 2 -->
+    <div class="angle">
+      <div class="angle-number">Angle 02</div>
+      <h2 class="angle-question">Are you optimizing for the wrong customer?</h2>
+      <div class="angle-divider"></div>
+
+      <div class="section">
+        <span class="section-label">Core Insight</span>
+        <p class="insight">Not all CAC is created equal. A ₹800 CAC from a channel where 70% of customers come back is actually cheaper than a ₹400 CAC from a channel where only 20% return. Unit economics aren't about the CAC number alone. They're about what that customer is actually worth to you.</p>
+      </div>
+
+      <div class="section">
+        <span class="section-label">What We Can Explore</span>
+        <ul class="exploration-points">
+          <li><strong>Channel quality variance:</strong> Different places you buy customers from produce different types of customers. Paid social doesn't give you the same retention as referrals. Influencer traffic isn't the same as email. So you should be okay spending different amounts per channel, depending on the type of customer you're actually getting.</li>
+          <li><strong>Early signal detection:</strong> Use the calculator backwards. If you're paying a certain amount but seeing weak retention, what does that tell you about the customers you're attracting? Are you getting the right people, or are you just buying cheap tire-kickers who were never going to stick around?</li>
+          <li><strong>Profitability per source:</strong> A high-CAC channel with strong retention might make more money per customer than a cheap channel with weak retention. The calculator shows you profit per customer, not revenue per customer. That's the number that actually matters.</li>
+        </ul>
+      </div>
+
+      <div class="calculator-box">
+        <span class="calculator-label">How to Use This Calculator</span>
+        <p>Test your three biggest customer acquisition channels. Plug in the same CAC for each one, but use the real retention numbers you're actually seeing from each channel. Which one gets you to breakeven fastest? That's your best customer source, even if it costs more. If a cheap channel looks bad in the calculator, you're buying the wrong people.</p>
+      </div>
+    </div>
+
+    <!-- Angle 3 -->
+    <div class="angle">
+      <div class="angle-number">Angle 03</div>
+      <h2 class="angle-question">How long before an acquired customer becomes profitable?</h2>
+      <div class="angle-divider"></div>
+
+      <div class="section">
+        <span class="section-label">Core Insight</span>
+        <p class="insight">The time it takes a customer to pay back what you spent on them is one of the most ignored numbers in brand strategy. Fast payback means you get to breathe a little. Slow payback means you're betting everything on retention numbers that might not come true.</p>
+      </div>
+
+      <div class="section">
+        <span class="section-label">What We Can Explore</span>
+        <ul class="exploration-points">
+          <li><strong>Payback period as a risk metric:</strong> A customer who pays back their CAC in 3 months is safer than one who takes 12 months. The faster you get your money back, the less you're gambling on predictions. This is the "earn the right to grow" framework. You prove the math works on a small scale before you go all in.</li>
+          <li><strong>Frequency as a payback accelerator:</strong> How often customers buy is what actually pays back your CAC fast. A customer with high retention who only buys once a year is slower payback than someone with moderate retention who buys 4 times a year. Frequency matters as much as loyalty.</li>
+          <li><strong>The working capital curve:</strong> If your CAC is expensive and it takes forever to get paid back, you need way more cash on hand to fund growth. The calculator shows you what your cash situation actually looks like if you run this scenario. You might find out that your CAC is too aggressive for how much cash you actually have.</li>
+        </ul>
+      </div>
+
+      <div class="calculator-box">
+        <span class="calculator-label">How to Use This Calculator</span>
+        <p>Run your scenario and see what month you hit breakeven. Then stress-test it. Drop retention by 10 points and see what happens to your payback timeline. If payback gets pushed past your current runway, your CAC is too aggressive. If payback holds up even when retention is worse, you have buffer to take more risk.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    The Retention Engine • Three Content Angles for Strategic Review
+  </div>
+</body>
+</html>
